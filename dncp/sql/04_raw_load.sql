@@ -1,0 +1,12 @@
+TRUNCATE raw.main;
+\copy raw.main FROM '/data/2025/main.csv' WITH (FORMAT csv, HEADER true);
+SELECT 'main' AS tabla, count(*) FROM raw.main;
+TRUNCATE raw.awards_suppliers;
+\copy raw.awards_suppliers FROM '/data/2025/awards_suppliers.csv' WITH (FORMAT csv, HEADER true);
+SELECT 'awards_suppliers' AS tabla, count(*) FROM raw.awards_suppliers;
+TRUNCATE raw.parties;
+\copy raw.parties FROM '/data/2025/parties.csv' WITH (FORMAT csv, HEADER true);
+SELECT 'parties' AS tabla, count(*) FROM raw.parties;
+TRUNCATE raw.awards;
+\copy raw.awards FROM '/data/2025/awards.csv' WITH (FORMAT csv, HEADER true);
+SELECT 'awards' AS tabla, count(*) FROM raw.awards;

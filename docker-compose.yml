@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: dncp-db
+    environment:
+      POSTGRES_USER: dncp
+      POSTGRES_PASSWORD: dncp
+      POSTGRES_DB: dncp
+    ports:
+      - "5421:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./dncp/data:/data:ro
+volumes:
+  pgdata:

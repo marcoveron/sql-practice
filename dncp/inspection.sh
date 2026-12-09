@@ -11,6 +11,7 @@ fi
 for i in "${arr[@]}"
 do
 	file="data/$1/$i"
+	echo -e "\n------------------------------------"
 	echo -e "\nInfo for the file: $file" 
 	echo -e "\nTotal columns:"
 	head -1 "$file" | tr ',' '\n' | wc -l

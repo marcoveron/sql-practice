@@ -11,5 +11,17 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./dncp/data:/data:ro
+  metabase:
+    image: metabase/metabase 
+    container_name: dncp-metabase 
+    ports:
+      - "3000:3000"
+    depends_on: 
+      - "db"
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+    volumes:
+      - metabase-data:/metabase-data
 volumes:
   pgdata:
+  metabase-data: 
